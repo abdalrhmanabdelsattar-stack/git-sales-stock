@@ -3,385 +3,547 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>INCANDESCE — استعلام استوك الفروع</title>
+  <title>INCANDESCE — لوحة استوك الفروع</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f5f7fb;
-      --card: #ffffff;
-      --card-alt: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --muted: #5b6b82;
-      --primary: #0d9488;
-      --primary-dark: #0f766e;
-      --primary-fg: #ffffff;
-      --navy: #1e3a5f;
-      --soft: #e6f7f5;
-      --soft-navy: #eaf0f9;
-      --ring: rgba(13, 148, 136, 0.2);
-      --ok: #15803d; --ok-bg: #ecfdf5; --ok-bd: #bbf7d0;
-      --warn: #b45309; --warn-bg: #fffbeb; --warn-bd: #fde68a;
-      --err: #dc2626; --err-bg: #fef2f2; --err-bd: #fecaca;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px -10px rgba(15, 23, 42, 0.1), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --bg: #f4f5f9;
+      --ink: #0f1115;
+      --ink-fg: #ffffff;
+      --muted: #6c7280;
+      --glass: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --line: rgba(15, 17, 21, 0.08);
+      --line-strong: rgba(15, 17, 21, 0.16);
+      --pill-bg: rgba(15, 17, 21, 0.05);
+      --mint-bg: #dcfce7; --mint: #15803d; --mint-bd: #bbf7d0;
+      --warn-bg: #fef3c7; --warn: #b45309; --warn-bd: #fde68a;
+      --err-bg: #fee2e2; --err: #dc2626; --err-bd: #fecaca;
+      --shadow-card: 0 10px 30px -14px rgba(15, 23, 42, 0.09), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-bar: 0 8px 20px -6px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --card: #111a2e;
-      --card-alt: #18243d;
-      --border: #233250;
-      --border-strong: #32466d;
-      --text: #f1f5f9;
+      --bg: #0c0e13;
+      --ink: #f8fafc;
+      --ink-fg: #0c0e13;
       --muted: #94a3b8;
-      --primary: #2dd4bf;
-      --primary-dark: #14b8a6;
-      --primary-fg: #042f2e;
-      --navy: #60a5fa;
-      --soft: rgba(45, 212, 191, 0.14);
-      --soft-navy: rgba(96, 165, 250, 0.14);
-      --ring: rgba(45, 212, 191, 0.24);
-      --ok: #4ade80; --ok-bg: rgba(74, 222, 128, 0.12); --ok-bd: rgba(74, 222, 128, 0.28);
-      --warn: #fbbf24; --warn-bg: rgba(251, 191, 36, 0.12); --warn-bd: rgba(251, 191, 36, 0.28);
-      --err: #f87171; --err-bg: rgba(248, 113, 113, 0.12); --err-bd: rgba(248, 113, 113, 0.28);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 10px 30px -10px rgba(0, 0, 0, 0.48);
+      --glass: rgba(24, 27, 36, 0.82);
+      --glass-strong: rgba(30, 34, 46, 0.95);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --pill-bg: rgba(255, 255, 255, 0.07);
+      --mint-bg: rgba(34, 197, 94, 0.16); --mint: #4ade80; --mint-bd: rgba(74, 222, 128, 0.28);
+      --warn-bg: rgba(251, 191, 36, 0.16); --warn: #fbbf24; --warn-bd: rgba(251, 191, 36, 0.28);
+      --err-bg: rgba(248, 113, 113, 0.16); --err: #f87171; --err-bd: rgba(248, 113, 113, 0.3);
+      --shadow-card: 0 14px 36px -14px rgba(0, 0, 0, 0.55);
+      --shadow-bar: 0 10px 24px -8px rgba(0, 0, 0, 0.55);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Tajawal", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
       font-weight: 700;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      padding: 16px 14px 48px;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 60% 45% at 88% 4%, rgba(254, 215, 170, 0.42), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 10% 10%, rgba(199, 210, 254, 0.42), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 22% 92%, rgba(233, 213, 255, 0.45), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 85% 88%, rgba(186, 230, 253, 0.35), transparent 65%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 18px 16px 56px;
       -webkit-font-smoothing: antialiased;
     }
+    [data-theme="dark"] body {
+      background-image:
+        radial-gradient(ellipse 55% 40% at 88% 4%, rgba(124, 58, 237, 0.16), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 10% 14%, rgba(56, 189, 248, 0.14), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 20% 90%, rgba(16, 185, 129, 0.1), transparent 65%);
+    }
     button, input, table { font-family: inherit; font-weight: 700; }
-    .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
 
-    /* Compact, sleek Hero */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 12% 20%, rgba(45, 212, 191, 0.28), transparent 46%),
-        radial-gradient(circle at 90% 90%, rgba(56, 189, 248, 0.2), transparent 46%),
-        linear-gradient(135deg, #0f2544 0%, #134e5e 56%, #0f766e 100%);
-      color: #fff;
-      border-radius: 20px;
-      padding: 18px 22px;
-      box-shadow: 0 14px 30px -14px rgba(15, 37, 68, 0.42);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+    /* Top Bar + Floating Black Capsule Nav (TIX Signature) */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .hero-left { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-    .hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .eyebrow {
-      font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-      color: #99f6e4; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 2px 10px; border-radius: 999px;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--ink); color: var(--ink-fg);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 900; letter-spacing: 0.04em;
+      box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.25); flex-shrink: 0;
     }
-    .hero h1 { font-size: 23px; font-weight: 900; line-height: 1.2; }
-    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-    .date-chip {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 12.5px; font-weight: 700; color: rgba(255, 255, 255, 0.94);
-      background: rgba(255, 255, 255, 0.12); padding: 3px 10px; border-radius: 999px;
-    }
-    .sync-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.3); border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #fff; font-size: 12px; font-weight: 700; backdrop-filter: blur(6px);
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #fbbf24; display: inline-block; flex-shrink: 0; }
-    .dot.live { background: #4ade80; box-shadow: 0 0 8px rgba(74, 222, 128, 0.9); }
-    .dot.err { background: #f87171; }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-    .hbtn {
+    .brand-sync {
       display: inline-flex; align-items: center; gap: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      color: #fff; font-size: 13px; font-weight: 800;
-      padding: 8px 13px; border-radius: 12px; cursor: pointer; text-decoration: none;
-      transition: background 0.15s ease, transform 0.15s ease;
+      background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(14px);
+      padding: 6px 13px; border-radius: 999px; font-size: 12.5px; color: var(--ink);
+      box-shadow: var(--shadow-card);
     }
-    .hbtn:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
-    .hbtn:disabled { opacity: 0.65; cursor: wait; transform: none; }
-    .hbtn.icon-only { padding: 8px 11px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; flex-shrink: 0; }
+    .dot.live { background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.75); }
+    .dot.err { background: #ef4444; }
 
-    /* User-friendly Search & Filter Panel */
-    .panel {
-      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-      padding: 16px 18px; box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: 14px;
+    .nav-pill {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px;
+      background: #111318; padding: 5px; border-radius: 999px;
+      box-shadow: 0 12px 28px -10px rgba(15, 17, 21, 0.35);
     }
+    [data-theme="dark"] .nav-pill { background: #1e222e; border: 1px solid var(--glass-border); }
+    .nav-item {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: none; background: transparent; color: rgba(255, 255, 255, 0.68);
+      font-size: 13.5px; font-weight: 800; padding: 8px 16px; border-radius: 999px;
+      cursor: pointer; text-decoration: none; transition: all 0.16s ease;
+    }
+    .nav-item:hover { color: #fff; }
+    .nav-item.on { background: #ffffff; color: #0f1115; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+    .nav-badge {
+      font-size: 11px; font-weight: 900; padding: 1px 7px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.22); color: #fca5a5;
+    }
+    .nav-item.on .nav-badge { background: var(--err-bg); color: var(--err); }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .cbtn {
+      height: 40px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid var(--glass-border); background: var(--glass); backdrop-filter: blur(14px);
+      color: var(--ink); font-size: 13px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; box-shadow: var(--shadow-card);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .cbtn:hover { background: var(--glass-strong); transform: translateY(-1px); }
+    .cbtn.icon { width: 40px; padding: 0; justify-content: center; font-size: 15px; }
+    .cbtn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+    /* Greeting Header */
+    .greet-row {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px;
+      padding: 4px 4px 0;
+    }
+    .greet-row h1 { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
+    .date-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dchip {
+      background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(12px);
+      padding: 5px 13px; border-radius: 999px; font-size: 12.5px; color: var(--muted);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* 4 Frosted KPI Cards (Exact TIX aesthetic) */
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .kpi {
+      background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(18px);
+      border-radius: 26px; padding: 20px 20px 18px; box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .kpi:hover { transform: translateY(-2px); background: var(--glass-strong); }
+    .kpi.clickable { cursor: pointer; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kpi-lbl { font-size: 14px; font-weight: 800; color: var(--muted); }
+    .kpi-ico {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--ink-fg);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .kpi-ico svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .kpi-ico.danger { background: var(--err); color: #fff; }
+    .kpi-val-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+    .kpi-v { font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .kpi-cur { font-size: 15px; font-weight: 800; color: var(--muted); }
+    .kpi-pill {
+      display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+      background: var(--ink); color: var(--ink-fg); font-size: 11.5px; font-weight: 800;
+    }
+    .kpi-pill.err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-bd); }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: -8px; }
+
+    /* Signature TIX Vertical Capsule Bar Chart */
+    .glass-box {
+      background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(18px);
+      border-radius: 28px; padding: 22px 24px; box-shadow: var(--shadow-card);
+    }
+    .box-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 18px;
+    }
+    .box-title { font-size: 18px; font-weight: 900; }
+    .box-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .seg {
+      display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+      background: var(--pill-bg); border-radius: 999px;
+    }
+    .seg-btn {
+      padding: 6px 14px; border-radius: 999px; border: none; background: transparent;
+      color: var(--muted); font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.15s;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.on { background: var(--ink); color: var(--ink-fg); box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.3); }
+
+    .chart-scroll { overflow-x: auto; padding-bottom: 6px; }
+    .chart-scroll::-webkit-scrollbar { height: 6px; }
+    .chart-scroll::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
+    .chart-grid {
+      display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: end; min-width: 620px;
+    }
+    .y-axis {
+      height: 220px; display: flex; flex-direction: column; justify-content: space-between;
+      font-size: 11.5px; color: var(--muted); text-align: left; padding-bottom: 26px;
+      font-variant-numeric: tabular-nums;
+    }
+    .bars {
+      height: 220px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+      padding: 0 4px;
+    }
+    .bar-col {
+      flex: 1; min-width: 44px; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-end; gap: 8px; cursor: pointer;
+    }
+    .bar-track {
+      width: 100%; max-width: 46px; flex: 1; display: flex; align-items: flex-end; justify-content: center;
+    }
+    .bar-cap {
+      width: 100%; border-radius: 16px; background: var(--glass-strong);
+      border: 1px solid var(--glass-border); box-shadow: var(--shadow-bar);
+      display: flex; align-items: flex-start; justify-content: center; padding-top: 8px;
+      transition: transform 0.18s ease, background 0.18s ease, height 0.35s ease;
+      position: relative;
+    }
+    .bar-col:hover .bar-cap { transform: translateY(-4px); }
+    .bar-cap.peak {
+      background: #111318; border-color: #111318; color: #fff;
+      box-shadow: 0 14px 28px -8px rgba(15, 17, 21, 0.48);
+    }
+    [data-theme="dark"] .bar-cap.peak { background: #ffffff; border-color: #ffffff; color: #0c0e13; }
+    .bar-cap.zero-cap {
+      height: 30px !important; border-radius: 11px; background: var(--err-bg); border-color: var(--err-bd);
+      padding-top: 0; align-items: center;
+    }
+    .bar-val {
+      font-size: 11.5px; font-weight: 900; font-variant-numeric: tabular-nums;
+      color: var(--ink); line-height: 1;
+    }
+    .bar-cap.peak .bar-val {
+      background: rgba(255, 255, 255, 0.14); color: #fff; padding: 3px 6px; border-radius: 7px;
+    }
+    [data-theme="dark"] .bar-cap.peak .bar-val { background: rgba(12, 14, 19, 0.12); color: #0c0e13; }
+    .bar-cap.zero-cap .bar-val { color: var(--err); }
+    .bar-cap.short .bar-val {
+      position: absolute; top: -20px; color: var(--ink);
+    }
+    .bar-lbl {
+      font-size: 11.5px; font-weight: 800; color: var(--muted); text-align: center;
+      max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      unicode-bidi: plaintext;
+    }
+    .bar-col:hover .bar-lbl, .bar-col.is-peak .bar-lbl { color: var(--ink); }
+
+    /* Filter Panel */
+    .filter-panel { display: flex; flex-direction: column; gap: 13px; padding: 18px 20px; }
     .search-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .search-wrap { position: relative; flex: 1; min-width: 220px; }
     .search-icon {
-      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
-      font-size: 16px; opacity: 0.6; pointer-events: none;
+      position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+      font-size: 15px; opacity: 0.55; pointer-events: none;
     }
     .search {
-      width: 100%; height: 46px; padding: 0 42px 0 38px; border-radius: 14px;
-      border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
-      font-size: 15px; font-weight: 700; outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+      width: 100%; height: 46px; padding: 0 42px 0 38px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--glass-strong); color: var(--ink);
+      font-size: 14.5px; outline: none; transition: border-color 0.15s, box-shadow 0.15s;
     }
     .search::placeholder { color: var(--muted); font-weight: 500; }
-    .search:focus { border-color: var(--primary); background: var(--card); box-shadow: 0 0 0 4px var(--ring); }
+    .search:focus { border-color: var(--ink); box-shadow: 0 0 0 4px var(--pill-bg); }
     .search-clear {
-      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
-      border: none; background: var(--card-alt); color: var(--muted);
-      width: 24px; height: 24px; border-radius: 50%; font-size: 13px; cursor: pointer;
+      position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+      border: none; background: var(--pill-bg); color: var(--muted);
+      width: 24px; height: 24px; border-radius: 50%; font-size: 12px; cursor: pointer;
       display: none; align-items: center; justify-content: center;
     }
     .search-clear.show { display: inline-flex; }
 
     .picker-toggle {
-      height: 46px; padding: 0 15px; border-radius: 14px;
-      border: 1.5px solid var(--border); background: var(--card-alt); color: var(--text);
+      height: 46px; padding: 0 18px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--glass-strong); color: var(--ink);
       font-size: 13.5px; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
-      transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: all 0.15s;
     }
-    .picker-toggle:hover { border-color: var(--primary); color: var(--primary-dark); }
-    .picker-toggle.has-sel { background: var(--soft); border-color: var(--primary); color: var(--primary-dark); }
-    [data-theme="dark"] .picker-toggle.has-sel { color: var(--primary); }
+    .picker-toggle:hover, .picker-toggle.has-sel { background: var(--ink); color: var(--ink-fg); border-color: var(--ink); }
 
-    .filter-rows { display: flex; flex-direction: column; gap: 11px; }
     .frow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .flbl { font-size: 13px; font-weight: 800; color: var(--muted); min-width: 62px; }
-
-    /* Segmented control */
-    .seg {
-      display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
-      background: var(--card-alt); border: 1px solid var(--border); border-radius: 13px;
-    }
-    .seg-btn {
-      padding: 6px 13px; border-radius: 9px; border: none; background: transparent;
-      color: var(--muted); font-size: 13.5px; font-weight: 800; cursor: pointer; transition: all 0.15s;
-    }
-    .seg-btn:hover { color: var(--text); }
-    .seg-btn.on { background: var(--card); color: var(--primary-dark); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
-    [data-theme="dark"] .seg-btn.on { color: var(--primary); }
-
-    /* Pills */
+    .flbl { font-size: 13px; font-weight: 800; color: var(--muted); min-width: 58px; }
     .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .pill {
-      padding: 6px 13px; border-radius: 11px; border: 1.5px solid var(--border);
-      background: var(--card); color: var(--muted); font-size: 13px; font-weight: 800;
-      cursor: pointer; transition: all 0.14s ease;
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--glass-strong); color: var(--muted); font-size: 13px; font-weight: 800;
+      cursor: pointer; transition: all 0.14s;
     }
-    .pill:hover { border-color: var(--border-strong); color: var(--text); background: var(--card-alt); }
-    .pill.on {
-      background: var(--primary); border-color: var(--primary); color: var(--primary-fg);
-      box-shadow: 0 4px 12px -4px rgba(13, 148, 136, 0.5);
-    }
-    .pill.err { background: var(--err); border-color: var(--err); color: #fff; }
+    .pill:hover { border-color: var(--line-strong); color: var(--ink); }
+    .pill.on { background: var(--ink); border-color: var(--ink); color: var(--ink-fg); }
     .pill.reset { background: var(--err-bg); border-color: var(--err-bd); color: var(--err); }
     .pill.reset.hidden { display: none; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chips:empty { display: none; }
     .chip {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
-      background: var(--soft); color: var(--primary-dark); border: 1px solid rgba(13, 148, 136, 0.28);
-      font-size: 12.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      background: var(--ink); color: var(--ink-fg); border: none; font-size: 12.5px; font-weight: 800; cursor: pointer;
     }
-    [data-theme="dark"] .chip { color: var(--primary); }
 
-    /* Collapsible Picker Drawer */
     .picker {
-      max-height: 215px; overflow-y: auto; border: 1.5px solid var(--border); border-radius: 14px;
-      background: var(--bg); padding: 10px; display: grid;
+      max-height: 215px; overflow-y: auto; border: 1px solid var(--line); border-radius: 18px;
+      background: var(--glass-strong); padding: 10px; display: grid;
       grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 7px;
     }
-    .picker::-webkit-scrollbar { width: 6px; }
-    .picker::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
     .picker.hidden { display: none; }
     .bopt {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card); font-size: 13px; font-weight: 700; cursor: pointer;
-      transition: border-color 0.14s, background 0.14s;
+      padding: 8px 11px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--glass); font-size: 13px; cursor: pointer; transition: border-color 0.14s;
     }
-    .bopt:hover { border-color: var(--primary); background: var(--card-alt); }
-    .bopt.on { border-color: var(--primary); background: var(--soft); }
-    .bopt input[type="checkbox"] { accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; }
+    .bopt:hover, .bopt.on { border-color: var(--ink); background: var(--pill-bg); }
+    .bopt input { accent-color: var(--ink); width: 15px; height: 15px; flex-shrink: 0; }
     .bopt-l { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
     .bopt-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: plaintext; }
     .bopt-q {
-      font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
-      color: var(--muted); background: var(--card-alt); padding: 1px 8px; border-radius: 999px; flex-shrink: 0;
+      font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums;
+      color: var(--muted); background: var(--pill-bg); padding: 1px 8px; border-radius: 999px;
     }
-    .bopt.on .bopt-q { background: var(--card); color: var(--primary-dark); }
 
-    /* KPIs */
-    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .kpi {
-      position: relative; overflow: hidden;
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 15px 18px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 3px;
-    }
-    .kpi::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 4px; background: var(--kpi-accent, var(--primary)); }
-    .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .kpi-t { font-size: 13.5px; font-weight: 800; color: var(--muted); }
-    .kpi-ico {
-      width: 30px; height: 30px; border-radius: 10px; background: var(--card-alt);
-      display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
-    }
-    .kpi-v { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.2; margin-top: 2px; }
-    .kpi-s { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-    .prog-track { height: 6px; border-radius: 999px; background: var(--card-alt); overflow: hidden; margin-top: 5px; }
-    .prog-fill { height: 100%; border-radius: 999px; background: var(--ok); transition: width 0.25s ease; }
-
-    /* Results bar */
+    /* Results Bar & Cards (TIX Eventos / Ventas aesthetic) */
     .res-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       padding: 2px 4px;
     }
-    .res-title { font-size: 16px; font-weight: 900; color: var(--text); }
+    .res-title { font-size: 18px; font-weight: 900; }
     .res-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-    /* Result Cards */
-    .list { display: flex; flex-direction: column; gap: 10px; }
+    .list { display: flex; flex-direction: column; gap: 11px; }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 15px 18px; box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+      background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(18px);
+      border-radius: 22px; padding: 16px 20px; box-shadow: var(--shadow-card);
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
     }
-    .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+    .card:hover { transform: translateY(-1px); background: var(--glass-strong); }
     .card.has-missing {
       border-color: var(--err-bd);
       border-right: 4px solid var(--err);
-      background: linear-gradient(90deg, var(--card) 0%, var(--card) 82%, var(--err-bg) 100%);
+      background: linear-gradient(90deg, var(--glass) 0%, var(--glass) 78%, rgba(254, 226, 226, 0.72) 100%);
     }
-    .card.has-missing:hover { border-color: var(--err); }
+    [data-theme="dark"] .card.has-missing {
+      background: linear-gradient(90deg, var(--glass) 0%, var(--glass) 78%, rgba(248, 113, 113, 0.16) 100%);
+    }
     .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .card-name { font-size: 16.5px; font-weight: 900; unicode-bidi: plaintext; }
+    .card-name { font-size: 17px; font-weight: 900; unicode-bidi: plaintext; }
     .badge {
       display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
     }
-    .b-ibn { background: var(--soft); color: var(--primary-dark); border: 1px solid rgba(13, 148, 136, 0.24); }
-    [data-theme="dark"] .b-ibn { color: var(--primary); }
-    .b-pos { background: var(--soft-navy); color: var(--navy); border: 1px solid rgba(30, 58, 95, 0.22); }
-    .b-mtd { background: var(--card-alt); color: var(--muted); border: 1px solid var(--border); }
-    .b-up { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-bd); }
+    .b-ibn { background: var(--ink); color: var(--ink-fg); }
+    .b-pos { background: var(--pill-bg); color: var(--ink); border: 1px solid var(--line-strong); }
+    .b-mtd { background: var(--pill-bg); color: var(--muted); }
+    .b-val { background: var(--mint-bg); color: var(--mint); border: 1px solid var(--mint-bd); font-variant-numeric: tabular-nums; }
+    .b-up { background: var(--mint-bg); color: var(--mint); }
     .b-dn { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-bd); }
-    .meta { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .meta { font-size: 12.5px; color: var(--muted); margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .mini-copy {
-      border: 1px solid var(--border); background: var(--card-alt); color: var(--muted);
-      font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 8px; cursor: pointer;
+      border: 1px solid var(--line); background: var(--glass-strong); color: var(--ink);
+      font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; cursor: pointer;
     }
-    .mini-copy:hover { border-color: var(--primary); color: var(--primary-dark); background: var(--soft); }
+    .mini-copy:hover { background: var(--ink); color: var(--ink-fg); border-color: var(--ink); }
 
     .qty-box {
-      min-width: 86px; text-align: center; flex-shrink: 0;
-      padding: 8px 13px; border-radius: 13px; border: 1.5px solid var(--ok-bd); background: var(--ok-bg);
+      min-width: 90px; text-align: center; flex-shrink: 0;
+      padding: 9px 14px; border-radius: 16px;
+      background: var(--mint-bg); border: 1px solid var(--mint-bd); color: var(--mint);
     }
-    .qty-box.low { border-color: var(--warn-bd); background: var(--warn-bg); }
-    .qty-box.zero { border-color: var(--err-bd); background: var(--err-bg); }
+    .qty-box.low { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn); }
+    .qty-box.zero { background: var(--err-bg); border-color: var(--err-bd); color: var(--err); }
     .qty-num { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.05; }
-    .qty-unit { font-size: 12px; font-weight: 800; margin-top: 1px; }
+    .qty-unit { font-size: 11.5px; font-weight: 800; margin-top: 1px; }
 
     .sku-grid {
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
-      margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); text-align: center;
+      margin-top: 13px; padding-top: 13px; border-top: 1px dashed var(--line); text-align: center;
     }
     .sku-cell {
-      background: var(--card-alt); border: 1px solid var(--border); border-radius: 11px;
-      padding: 7px 6px; font-size: 12px; font-weight: 700; color: var(--muted);
+      background: var(--glass-strong); border: 1px solid var(--line); border-radius: 14px;
+      padding: 8px 6px; font-size: 12px; color: var(--muted);
     }
-    .sku-cell b { display: block; font-size: 16px; font-weight: 900; color: var(--text); margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .sku-cell.is-zero {
-      background: var(--err-bg); border-color: var(--err-bd); color: var(--err);
-    }
+    .sku-cell b { display: block; font-size: 16px; font-weight: 900; color: var(--ink); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .sku-cell.is-zero { background: var(--err-bg); border-color: var(--err-bd); color: var(--err); }
     .sku-cell.is-zero b { color: var(--err); }
 
-    /* Compact Table View */
+    /* Compact Table */
     .tbl-wrap {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      overflow-x: auto; box-shadow: var(--shadow-sm);
+      background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(18px);
+      border-radius: 22px; overflow-x: auto; box-shadow: var(--shadow-card);
     }
     table.stbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     table.stbl th {
-      background: var(--card-alt); color: var(--muted); font-weight: 800; font-size: 12.5px;
-      padding: 11px 12px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap;
+      background: var(--pill-bg); color: var(--muted); font-weight: 800; font-size: 12.5px;
+      padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap;
     }
     table.stbl th.num, table.stbl td.num { text-align: center; font-variant-numeric: tabular-nums; }
-    table.stbl td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    table.stbl td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
     table.stbl tr:last-child td { border-bottom: none; }
-    table.stbl tbody tr:hover { background: var(--card-alt); }
+    table.stbl tbody tr:hover { background: var(--pill-bg); }
     table.stbl tbody tr.tr-missing td:first-child { border-right: 4px solid var(--err); }
-    table.stbl tbody tr.tr-missing { background: rgba(220, 38, 38, 0.035); }
-    [data-theme="dark"] table.stbl tbody tr.tr-missing { background: rgba(248, 113, 113, 0.06); }
+    table.stbl tbody tr.tr-missing { background: rgba(239, 68, 68, 0.045); }
     .t-qty { font-weight: 900; font-size: 15px; }
     .t-zero {
-      display: inline-block; min-width: 28px; padding: 1px 7px; border-radius: 7px;
+      display: inline-block; min-width: 28px; padding: 1px 8px; border-radius: 999px;
       background: var(--err-bg); color: var(--err); border: 1px solid var(--err-bd); font-weight: 900;
     }
 
-    /* Footer */
     footer {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 13px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; font-size: 13px; font-weight: 800; color: var(--muted); box-shadow: var(--shadow-sm);
+      background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(14px);
+      border-radius: 20px; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); box-shadow: var(--shadow-card);
     }
     .flinks { display: flex; flex-wrap: wrap; gap: 8px; }
     footer a {
-      color: var(--primary-dark); background: var(--soft); text-decoration: none;
-      font-weight: 800; font-size: 12.5px; padding: 4px 12px; border-radius: 999px;
-      transition: background 0.15s, transform 0.15s;
+      color: var(--ink); background: var(--pill-bg); text-decoration: none;
+      font-weight: 800; font-size: 12.5px; padding: 5px 13px; border-radius: 999px; transition: all 0.15s;
     }
-    footer a:hover { transform: translateY(-1px); background: var(--primary); color: var(--primary-fg); }
-    [data-theme="dark"] footer a { color: var(--primary); }
+    footer a:hover { background: var(--ink); color: var(--ink-fg); }
 
-    @media (max-width: 720px) {
-      body { padding: 12px 10px 36px; }
-      .hero { padding: 16px; border-radius: 16px; }
-      .hero h1 { font-size: 20px; }
+    .section-hidden { display: none !important; }
+
+    @media (max-width: 920px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      body { padding: 12px 10px 40px; }
+      .greet-row h1 { font-size: 24px; }
       .kpis { grid-template-columns: 1fr; }
       .sku-grid { grid-template-columns: repeat(3, 1fr); }
       .picker-toggle { width: 100%; justify-content: center; }
+      .nav-pill { width: 100%; justify-content: center; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="hero">
-      <div class="hero-left">
-        <div class="hero-top">
-          <h1>استعلام استوك الفروع</h1>
-          <span class="eyebrow">INCANDESCE • GIT</span>
-        </div>
-        <div class="hero-meta">
-          <span class="date-chip" id="hero-ibn">ابن سينا: 19-12-2026 (48 فرع)</span>
-          <span class="date-chip" id="hero-pos">فارما POS: 17-12-2026 (47 فرع)</span>
-          <span class="sync-pill"><span id="sync-dot" class="dot"></span><span id="sync-text">جاري الاتصال بشيت Google Drive...</span></span>
-        </div>
+    <!-- Top Floating Capsule Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">INC</span>
+        <span class="brand-sync"><span id="sync-dot" class="dot"></span><span id="sync-text">جاري الاتصال بشيت الدرايف...</span></span>
       </div>
-      <div class="hero-btns">
-        <button type="button" class="hbtn" id="sync-btn" onclick="syncFromSheet(true)">↻ تحديث</button>
-        <button type="button" class="hbtn" id="copy-wa" onclick="copyWhatsApp()">📋 نسخ للواتساب</button>
-        <a class="hbtn" href="https://docs.google.com/spreadsheets/d/1wbqTRatuaVSmE44KanoVAKBkR_DO6LhadOQd2AbiWMo/edit" target="_blank" rel="noopener">📊 شيت الدرايف ↗</a>
-        <button type="button" class="hbtn icon-only" id="tbtn" onclick="toggleTheme()" title="تبديل الوضع الليلي">🌙</button>
+
+      <nav class="nav-pill" aria-label="التنقل">
+        <button type="button" class="nav-item on" id="tab-dash" onclick="setTab('dash')">لوحة التحكم</button>
+        <button type="button" class="nav-item" id="tab-branches" onclick="setTab('branches')">الفروع</button>
+        <button type="button" class="nav-item" id="tab-shortages" onclick="setTab('shortages')">النواقص <span id="nav-miss-cnt" class="nav-badge">0</span></button>
+        <a class="nav-item" href="https://docs.google.com/spreadsheets/d/1wbqTRatuaVSmE44KanoVAKBkR_DO6LhadOQd2AbiWMo/edit" target="_blank" rel="noopener">الشيت ↗</a>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="cbtn" id="sync-btn" onclick="syncFromSheet(true)">↻ تحديث</button>
+        <button type="button" class="cbtn" id="copy-wa" onclick="copyWhatsApp()">📋 واتساب</button>
+        <button type="button" class="cbtn icon" id="tbtn" onclick="toggleTheme()" title="الوضع الليلي">🌙</button>
       </div>
     </header>
 
-    <section class="panel">
+    <!-- Greeting & Dates -->
+    <div class="greet-row">
+      <h1>استعلام استوك الفروع</h1>
+      <div class="date-chips">
+        <span class="dchip" id="hero-ibn">ابن سينا: 19-12-2026 (48 فرع)</span>
+        <span class="dchip" id="hero-pos">فارما POS: 17-12-2026 (47 فرع)</span>
+      </div>
+    </div>
+
+    <!-- 4 Frosted KPI Cards -->
+    <section class="kpis">
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-lbl">القيمة التقديرية</span>
+          <span class="kpi-ico">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.7 0-3 1-3 2.2 0 1.4 1.3 1.8 3 2.2 1.7.4 3 .9 3 2.3 0 1.3-1.3 2.3-3 2.3-1.2 0-2.3-.5-2.8-1.5"/><path d="M12 6.5v1.5m0 8v1.5"/></svg>
+          </span>
+        </div>
+        <div class="kpi-val-row">
+          <span id="kpi-val" class="kpi-v">0</span>
+          <span class="kpi-cur">EGP</span>
+        </div>
+        <div class="kpi-sub">صافي سعر التوزيع المعتمد</div>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-lbl">إجمالي الاستوك</span>
+          <span class="kpi-ico">
+            <svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </span>
+        </div>
+        <div class="kpi-val-row">
+          <span id="kpi-qty" class="kpi-v">0</span>
+          <span id="kpi-qty-pill" class="kpi-pill">علبة</span>
+        </div>
+        <div id="kpi-qty-sub" class="kpi-sub">كل الأصناف (5)</div>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-top">
+          <span class="kpi-lbl">مبيعات الشهر (ابن سينا)</span>
+          <span class="kpi-ico">
+            <svg viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          </span>
+        </div>
+        <div class="kpi-val-row">
+          <span id="kpi-mtd" class="kpi-v">0</span>
+          <span id="kpi-mtd-pill" class="kpi-pill">0 EGP</span>
+        </div>
+        <div class="kpi-sub">مبيعات أول الشهر حتى الآن</div>
+      </div>
+
+      <div class="kpi clickable" onclick="setTab(state.tab === 'shortages' ? 'dash' : 'shortages')" title="اضغط لعرض الفروع التي بها نواقص">
+        <div class="kpi-top">
+          <span class="kpi-lbl">فروع بها نواقص</span>
+          <span class="kpi-ico danger">
+            <svg viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          </span>
+        </div>
+        <div class="kpi-val-row">
+          <span id="kpi-miss" class="kpi-v" style="color:var(--err);">0</span>
+          <span class="kpi-pill err">صنف = 0</span>
+        </div>
+        <div class="kpi-sub">اضغط لعرض الفروع الناقصة</div>
+      </div>
+    </section>
+
+    <!-- Signature Interactive Capsule Bar Chart -->
+    <section id="chart-section" class="glass-box">
+      <div class="box-head">
+        <div>
+          <div class="box-title" id="chart-title">توزيع الاستوك — أعلى الفروع</div>
+          <div class="box-sub" id="chart-sub">اضغط على أي عمود لتحديد الفرع أو الصنف مباشرة</div>
+        </div>
+        <div class="seg">
+          <button type="button" class="seg-btn on" id="cm-branches" onclick="setChartMode('branches')">أعلى 14 فرع</button>
+          <button type="button" class="seg-btn" id="cm-skus" onclick="setChartMode('skus')">حسب الأصناف (5)</button>
+        </div>
+      </div>
+      <div class="chart-scroll">
+        <div class="chart-grid">
+          <div id="chart-yaxis" class="y-axis"></div>
+          <div id="chart-bars" class="bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frosted Search & Filters Panel -->
+    <section class="glass-box filter-panel">
       <div class="search-row">
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
           <input id="branch-search" class="search" type="text" oninput="onSearchInput()"
-            placeholder="اكتب اسم الفرع للبحث الفوري... (مثلاً: Tanta / طنطا / Qena / قنا / Alex / Assiut)" />
+            placeholder="ابحث باسم الفرع... (مثلاً: Tanta / طنطا / Qena / قنا / Alex / Assiut)" />
           <button type="button" id="search-clear" class="search-clear" onclick="clearSearch()" title="مسح البحث">✕</button>
         </div>
         <button type="button" class="picker-toggle" id="tpick" onclick="togglePicker()">☑️ اختيار فروع محددة ▾</button>
@@ -390,40 +552,20 @@
       <div id="selected-chips" class="chips"></div>
       <div id="picker-box" class="picker hidden"></div>
 
-      <div class="filter-rows">
-        <div class="frow">
-          <span class="flbl">الموزّع:</span>
-          <div id="dist-pills" class="seg"></div>
-          <div class="pills" style="margin-inline-start:auto;">
-            <button type="button" class="pill reset hidden" id="btn-reset" onclick="resetAll()">↺ إعادة ضبط</button>
-          </div>
+      <div class="frow">
+        <span class="flbl">الموزّع:</span>
+        <div id="dist-pills" class="seg"></div>
+        <div class="pills" style="margin-inline-start:auto;">
+          <button type="button" class="pill reset hidden" id="btn-reset" onclick="resetAll()">↺ إعادة ضبط</button>
         </div>
-        <div class="frow">
-          <span class="flbl">الصنف:</span>
-          <div id="prod-pills" class="pills"></div>
-        </div>
+      </div>
+      <div class="frow">
+        <span class="flbl">الصنف:</span>
+        <div id="prod-pills" class="pills"></div>
       </div>
     </section>
 
-    <section class="kpis">
-      <div class="kpi" style="--kpi-accent: var(--primary);">
-        <div class="kpi-head">
-          <span class="kpi-t">إجمالي الاستوك</span>
-          <span class="kpi-ico">📦</span>
-        </div>
-        <div id="kpi-qty" class="kpi-v" style="color:var(--primary-dark);">0</div>
-        <div id="kpi-qty-sub" class="kpi-s">علبة</div>
-      </div>
-      <div class="kpi" style="--kpi-accent: var(--navy);">
-        <div class="kpi-head">
-          <span class="kpi-t">القيمة التقديرية</span>
-          <span class="kpi-ico">💰</span>
-        </div>
-        <div id="kpi-val" class="kpi-v" style="color:var(--navy);">0 EGP</div>
-        <div class="kpi-s">صافي سعر التوزيع المعتمد</div>
-      </div>
-    </section>
-
+    <!-- Results Header -->
     <div class="res-bar">
       <strong id="results-label" class="res-title">النتائج</strong>
       <div class="res-tools">
@@ -465,11 +607,13 @@
     ];
     let BRANCHES = [{"carboCur":110,"total":259,"mtd":{"vono20":2,"incDAdv":0,"carbo":0,"incB":0,"total":4,"val":494.82,"incD":2},"vono20":55,"carboOld":46,"code":"81","id":"ibn_81","date":"19-12-2026","incD":0,"incDAdv":16,"delta":0,"carbo":156,"incB":32,"val":30643.91,"dist":"ibnsina","vono10":0,"name":"15Th May Branch"},{"carboCur":55,"total":120,"mtd":{"vono20":0,"incDAdv":0,"carbo":0,"incB":0,"total":0,"val":0,"incD":0},"vono20":0,"carboOld":32,"code":"82","id":"ibn_82","date":"19-12-2026","incD":10,"incDAdv":6,"delta":-15,"carbo":87,"incB":17,"val":12808.32,"dist":"ibnsina","vono10":0,"name":"6 October Branch"},{"carboCur":31,"total":75,"mtd":{"vono20":0,"incDAdv":0,"carbo":11,"incB":0,"total":11,"val":1435.79,"incD":0},"vono20":0,"carboOld":6,"code":"70","id":"ibn_70","date":"19-12-2026","incD":2,"incDAdv":26,"delta":0,"carbo":37,"incB":10,"val":7968.16,"dist":"ibnsina","vono10":0,"name":"Ain Shams Branch"},{"carboCur":133,"total":839,"mtd":{"vono20":0,"incDAdv":0,"carbo":0,"incB":0,"total":2,"val":168.42,"incD":2},"vono20":26,"carboOld":16,"code":"42","id":"ibn_42","date":"19-12-2026","incD":248,"incDAdv":221,"delta":0,"carbo":149,"incB":195,"val":79291.3,"dist":"ibnsina","vono10":0,"name":"Alexandria Center Branch"},{"carboCur":43,"total":655,"mtd":{"vono20":4,"incDAdv":11,"carbo":16,"incB":7,"total":43,"val":5000.19,"incD":5},"vono20":42,"carboOld":0,"code":"45","id":"ibn_45","date":"19-12-2026","incD":188,"incDAdv":190,"delta":-1,"carbo":43,"incB":192,"val":61161.14,"dist":"ibnsina","vono10":0,"name":"Alexandria Falaky Branch"},{"carboCur":69,"total":723,"mtd":{"vono20":25,"incDAdv":16,"carbo":0,"incB":5,"total":72,"val":8473.69,"incD":26},"vono20":55,"carboOld":26,"code":"44","id":"ibn_44","date":"19-12-2026","incD":211,"incDAdv":168,"delta":-11,"carbo":95,"incB":194,"val":68737.6,"dist":"ibnsina","vono10":0,"name":"Alexandria Manshia Branch"},{"carboCur":46,"total":128,"mtd":{"vono20":0,"incDAdv":0,"carbo":2,"incB":2,"total":4,"val":427.38,"incD":0},"vono20":50,"carboOld":14,"code":"59","id":"ibn_59","date":"19-12-2026","incD":0,"incDAdv":14,"delta":0,"carbo":60,"incB":4,"val":16265.6,"dist":"ibnsina","vono10":0,"name":"Alexandria Qabary Branch"},{"carboCur":171,"total":894,"mtd":{"vono20":0,"incDAdv":0,"carbo":0,"incB":3,"total":9,"val":776.85,"incD":6},"vono20":0,"carboOld":45,"code":"40","id":"ibn_40","date":"19-12-2026","incD":289,"incDAdv":200,"delta":0,"carbo":216,"incB":188,"val":83610.82,"dist":"ibnsina","vono10":1,"name":"Alexandria West Branch"},{"carboCur":12,"total":936,"mtd":{"vono20":0,"incDAdv":0,"carbo":0,"incB":0,"total":0,"val":0,"incD":0},"vono20":0,"carboOld":30,"code":"19","id":"ibn_19","date":"19-12-2026","incD":280,"incDAdv":301,"delta":0,"carbo":42,"incB":313,"val":82712.6,"dist":"ibnsina","vono10":0,"name":"Almaza Branch"},{"carboCur":0,"total":42,"mtd":{"vono20":5,"incDAdv":10,"carbo":0,"incB":0,"total":15,"val":1910.73,"incD":0},"vono20":37,"carboOld":0,"code":"AS","id":"ibn_AS","date":"19-12-2026","incD":0,"incDAdv":5,"delta":-8,"carbo":0,"incB":0,"val":6058.91,"dist":"ibnsina","vono10":0,"name":"Almaza Storage"},{"carboCur":14,"total":127,"mtd":{"vono20":0,"incDAdv":1,"carbo":65,"incB":1,"total":90,"val":10355.8,"incD":23},"vono20":0,"carboOld":0,"code":"A2","id":"ibn_A2","date":"19-12-2026","incD":88,"incDAdv":9,"delta":0,"carbo":14,"incB":16,"val":10737.84,"dist":"ibnsina","vono10":0,"name":"Assiut 2 Warehouse"},{"carboCur":174,"total":1109,"mtd":{"vono20":42,"incDAdv":4,"carbo":4,"incB":2,"total":55,"val":8248.08,"incD":3},"vono20":23,"carboOld":6,"code":"67","id":"ibn_67","date":"19-12-2026","incD":293,"incDAdv":286,"delta":-11,"carbo":180,"incB":327,"val":103725.31,"dist":"ibnsina","vono10":0,"name":"Aswan Branch"},{"carboCur":5,"total":244,"mtd":{"vono20":1,"incDAdv":0,"carbo":0,"incB":0,"total":3,"val":331.62,"incD":2},"vono20":153,"carboOld":13,"code":"27","id":"ibn_27","date":"19-12-2026","incD":31,"incDAdv":5,"delta":0,"carbo":18,"incB":37,"val":30944.04,"dist":"ibnsina","vono10":0,"name":"Banha Bransh"},{"carboCur":96,"total":722,"mtd":{"vono20":17,"incDAdv":0,"carbo":0,"incB":3,"total":37,"val":4477.57,"incD":17},"vono20":37,"carboOld":15,"code":"62","id":"ibn_62","date":"19-12-2026","incD":160,"incDAdv":196,"delta":-12,"carbo":111,"incB":218,"val":68973.18,"dist":"ibnsina","vono10":0,"name":"Bani Sweif Branch"},{"carboCur":89,"total":103,"mtd":{"vono20":0,"incDAdv":0,"carbo":0,"incB":2,"total":2,"val":181.05,"incD":0},"vono20":0,"carboOld":8,"code":"B1","id":"ibn_B1","date":"19-12-2026","incD":0,"incDAdv":0,"delta":0,"carbo":97,"incB":6,"val":12039.4,"dist":"ibnsina","vono10":0,"name":"Benisuef 2 Warehouse"},{"carboCur":0,"total":15,"mtd":{"vono20":0,"incDAdv":0,"carbo":0,"incB":0,"total":0,"val":0,"incD":0},"vono20":0,"carboOld":0,"code":"A3","id":"ibn_A3","date":"19-12-2026","incD":0,"incDAdv":15,"delta":0,"carbo":0,"incB":0,"val":1510.74,"dist":"ibnsina","vono10":0,"name":"Cairo Central Warehouse"},{"carboCur":196,"total":321,"mtd":{"vono20":0,"incDAdv":0,"carbo":0,"incB":-10,"total":-10,"val":-905.26,"incD":0},"vono20":3,"carboOld":98,"code":"21","id":"ibn_21","date":"19-12-2026","incD":9,"incDAdv":5,"delta":0,"carbo":294,"incB":10,"val":36460.19,"dist":"ibnsina","vono10":0,"name":"Cairo Key Account Branch"},{"carboCur":176,"total":1009,"mtd":{"vono20":2,"incDAdv":10,"carbo":13,"incB":8,"total":37,"val":4179.03,"incD":4},"vono20":0,"carboOld":8,"code":"31","id":"ibn_31","date":"19-12-2026","incD":270,"incDAdv":249,"delta":0,"carbo":184,"incB":306,"val":93467.88,"dist":"ibnsina","vono10":0,"name":"Domiat Branch"},{"carboCur":96,"total":565,"mtd":{"vono20":26,"incDAdv":0,"carbo":11,"incB":2,"total":39,"val":5860.04,"incD":0},"vono20":120,"carboOld":19,"code":"61","id":"ibn_61","date":"19-12-2026","incD":134,"incDAdv":104,"delta":-2,"carbo":115,"incB":92,"val":60087.35,"dist":"ibnsina","vono10":0,"name":"El Minya Branch"},{"carboCur":182,"total":859,"mtd":{"vono20":0,"incDAdv":7,"carbo":0,"incB":3,"total":12,"val":1206.31,"incD":2},"vono20":99,"carboOld":7,"code":"43","id":"ibn_43","date":"19-12-2026","incD":188,"incDAdv":189,"delta":-4,"carbo":189,"incB":194,"val":87222.59,"dist":"ibnsina","vono10":0,"name":"El-Beheira Branch"},{"carboCur":50,"total":346,"mtd":{"vono20":1,"incDAdv":1,"carbo":0,"incB":6,"total":11,"val":1068.47,"incD":3},"vono20":74,"carboOld":46,"code":"36","id":"ibn_36","date":"19-12-2026","incD":119,"incDAdv":21,"delta":0,"carbo":96,"incB":36,"val":36347.68,"dist":"ibnsina","vono10":0,"name":"Elmahla Branch"},{"carboCur":209,"total":1515,"mtd":{"vono20":0,"incDAdv":3,"carbo":2,"incB":0,"total":9,"val":926.32,"incD":4},"vono20":95,"carboOld":0,"code":"30","id":"ibn_30","date":"19-12-2026","incD":404,"incDAdv":394,"delta":0,"carbo":209,"incB":413,"val":144738.72,"dist":"ibnsina","vono10":0,"name":"Elmansoura Branch"},{"carboCur":45,"total":90,"mtd":{"vono20":2,"incDAdv":2,"carbo":3,"incB":6,"total":21,"val":2153.76,"incD":8},"vono20":6,"carboOld":0,"code":"29","id":"ibn_29","date":"19-12-2026","incD":21,"incDAdv":15,"delta":10,"carbo":45,"incB":3,"val":9692.19,"dist":"ibnsina","vono10":0,"name":"El-Salam 2"},{"carboCur":275,"total":1000,"mtd":{"vono20":98,"incDAdv":2,"carbo":1,"incB":4,"total":105,"val":16705.19,"incD":0},"vono20":6,"carboOld":0,"code":"32","id":"ibn_32","date":"19-12-2026","incD":305,"incDAdv":195,"delta":-1,"carbo":275,"incB":219,"val":95432.14,"dist":"ibnsina","vono10":0,"name":"Fakous"},{"carboCur":183,"total":857,"mtd":{"vono20":1,"incDAdv":1,"carbo":1,"incB":0,"total":5,"val":571.62,"incD":2},"vono20":88,"carboOld":14,"code":"26","id":"ibn_26","date":"19-12-2026","incD":199,"incDAdv":199,"delta":-1,"carbo":197,"incB":174,"val":86630.47,"dist":"ibnsina","vono10":0,"name":"Fayoum Branch"},{"carboCur":64,"total":1090,"mtd":{"vono20":15,"incDAdv":0,"carbo":14,"incB":14,"total":44,"val":5523.83,"incD":1},"vono20":0,"carboOld":10,"code":"35","id":"ibn_35","date":"19-12-2026","incD":422,"incDAdv":300,"delta":0,"carbo":74,"incB":294,"val":96144.61,"dist":"ibnsina","vono10":0,"name":"Ibnsina Al-Sharqiya 1"},{"carboCur":10,"total":105,"mtd":{"vono20":0,"incDAdv":0,"carbo":2,"incB":0,"total":2,"val":231.58,"incD":0},"vono20":1,"carboOld":26,"code":"22","id":"ibn_22","date":"19-12-2026","incD":26,"incDAdv":14,"delta":-2,"carbo":36,"incB":28,"val":9876.94,"dist":"ibnsina","vono10":0,"name":"Imbaba Branch"},{"carboCur":1,"total":2574,"mtd":{"vono20":2,"incDAdv":0,"carbo":59,"incB":5,"total":72,"val":8985.4,"incD":6},"vono20":148,"carboOld":0,"code":"11","id":"ibn_11","date":"19-12-2026","incD":924,"incDAdv":702,"delta":-10,"carbo":1,"incB":799,"val":231173.02,"dist":"ibnsina","vono10":0,"name":"Ismailia Branch"},{"carboCur":96,"total":261,"mtd":{"vono20":5,"incDAdv":1,"carbo":1,"incB":2,"total":10,"val":1321.27,"incD":1},"vono20":75,"carboOld":8,"code":"52","id":"ibn_52","date":"19-12-2026","incD":62,"incDAdv":11,"delta":0,"carbo":104,"incB":9,"val":30301.89,"dist":"ibnsina","vono10":0,"name":"Kafr El Sheikh Branch"},{"carboCur":64,"total":190,"mtd":{"vono20":1,"incDAdv":0,"carbo":1,"incB":0,"total":2,"val":293.73,"incD":0},"vono20":15,"carboOld":23,"code":"20","id":"ibn_20","date":"19-12-2026","incD":54,"incDAdv":26,"delta":0,"carbo":87,"incB":8,"val":19856.11,"dist":"ibnsina","vono10":0,"name":"Kalioub Branch"},{"carboCur":184,"total":540,"mtd":{"vono20":103,"incDAdv":6,"carbo":38,"incB":7,"total":168,"val":24239.1,"incD":14},"vono20":50,"carboOld":0,"code":"69","id":"ibn_69","date":"19-12-2026","incD":114,"incDAdv":7,"delta":-2,"carbo":184,"incB":185,"val":54547.13,"dist":"ibnsina","vono10":0,"name":"Luxor Branch"},{"carboCur":188,"total":237,"mtd":{"vono20":0,"incDAdv":1,"carbo":2,"incB":2,"total":5,"val":551.58,"incD":0},"vono20":0,"carboOld":0,"code":"33","id":"ibn_33","date":"19-12-2026","incD":0,"incDAdv":35,"delta":1,"carbo":188,"incB":14,"val":27266.85,"dist":"ibnsina","vono10":0,"name":"Mansoura Branch 2"},{"carboCur":1,"total":286,"mtd":{"vono20":0,"incDAdv":0,"carbo":0,"incB":0,"total":0,"val":0,"incD":0},"vono20":7,"carboOld":33,"code":"23","id":"ibn_23","date":"19-12-2026","incD":15,"incDAdv":11,"delta":0,"carbo":34,"incB":219,"val":25195.5,"dist":"ibnsina","vono10":0,"name":"Maryoutia 2 Branch"},{"carboCur":99,"total":207,"mtd":{"vono20":0,"incDAdv":0,"carbo":1,"incB":0,"total":1,"val":130.53,"incD":0},"vono20":1,"carboOld":33,"code":"H2","id":"ibn_H2","date":"19-12-2026","incD":7,"incDAdv":30,"delta":0,"carbo":132,"incB":37,"val":22199.12,"dist":"ibnsina","vono10":0,"name":"Maryoutia 3 Branch"},{"carboCur":16,"total":146,"mtd":{"vono20":0,"incDAdv":0,"carbo":0,"incB":2,"total":2,"val":181.05,"incD":0},"vono20":6,"carboOld":72,"code":"80","id":"ibn_80","date":"19-12-2026","incD":1,"incDAdv":26,"delta":-1,"carbo":88,"incB":25,"val":15270.27,"dist":"ibnsina","vono10":0,"name":"Maryoutia Branch"},{"carboCur":265,"total":1189,"mtd":{"vono20":-1,"incDAdv":0,"carbo":60,"incB":5,"total":65,"val":8205.24,"incD":1},"vono20":0,"carboOld":0,"code":"34","id":"ibn_34","date":"19-12-2026","incD":302,"incDAdv":299,"delta":0,"carbo":265,"incB":323,"val":112233.93,"dist":"ibnsina","vono10":0,"name":"Meet Ghamr Branch"},{"carboCur":0,"total":300,"mtd":{"vono20":0,"incDAdv":0,"carbo":0,"incB":0,"total":0,"val":0,"incD":0},"vono20":0,"carboOld":0,"code":"74","id":"ibn_74","date":"19-12-2026","incD":100,"incDAdv":100,"delta":0,"carbo":0,"incB":100,"val":26147.29,"dist":"ibnsina","vono10":0,"name":"Mostord Branch"},{"carboCur":0,"total":139,"mtd":{"vono20":0,"incDAdv":0,"carbo":0,"incB":10,"total":10,"val":905.27,"incD":0},"vono20":58,"carboOld":44,"code":"O1","id":"ibn_O1","date":"19-12-2026","incD":0,"incDAdv":10,"delta":-1,"carbo":44,"incB":27,"val":16651.32,"dist":"ibnsina","vono10":0,"name":"October Regional Warehouse"},{"carboCur":0,"total":200,"mtd":{"vono20":0,"incDAdv":0,"carbo":0,"incB":0,"total":0,"val":0,"incD":0},"vono20":0,"carboOld":0,"code":"T7","id":"ibn_T7","date":"19-12-2026","incD":0,"incDAdv":0,"delta":0,"carbo":0,"incB":200,"val":16656.68,"dist":"ibnsina","vono10":0,"name":"Platform Alexandria (Kabary2)"},{"carboCur":0,"total":1,"mtd":{"vono20":0,"incDAdv":0,"carbo":0,"incB":0,"total":0,"val":0,"incD":0},"vono20":0,"carboOld":0,"code":"4","id":"ibn_4","date":"19-12-2026","incD":0,"incDAdv":0,"delta":0,"carbo":0,"incB":1,"val":83.28,"dist":"ibnsina","vono10":0,"name":"Platform Delta (Tanta)"},{"carboCur":237,"total":909,"mtd":{"vono20":138,"incDAdv":18,"carbo":26,"incB":79,"total":338,"val":41521.65,"incD":77},"vono20":397,"carboOld":0,"code":"60","id":"ibn_60","date":"19-12-2026","incD":107,"incDAdv":164,"delta":-117,"carbo":237,"incB":4,"val":113207.33,"dist":"ibnsina","vono10":0,"name":"Qena Branch"},{"carboCur":128,"total":168,"mtd":{"vono20":-1,"incDAdv":1,"carbo":0,"incB":0,"total":3,"val":198.9,"incD":3},"vono20":1,"carboOld":6,"code":"88","id":"ibn_88","date":"19-12-2026","incD":5,"incDAdv":17,"delta":-1,"carbo":134,"incB":11,"val":19175.73,"dist":"ibnsina","vono10":0,"name":"Red Sea"},{"carboCur":127,"total":206,"mtd":{"vono20":2,"incDAdv":0,"carbo":1,"incB":0,"total":4,"val":526.41,"incD":1},"vono20":13,"carboOld":27,"code":"28","id":"ibn_28","date":"19-12-2026","incD":0,"incDAdv":19,"delta":-3,"carbo":154,"incB":20,"val":23658.04,"dist":"ibnsina","vono10":0,"name":"Sawah 3 Branch"},{"carboCur":161,"total":727,"mtd":{"vono20":79,"incDAdv":2,"carbo":-4,"incB":8,"total":109,"val":15261.22,"incD":24},"vono20":376,"carboOld":10,"code":"51","id":"ibn_51","date":"19-12-2026","incD":98,"incDAdv":17,"delta":-17,"carbo":171,"incB":65,"val":91570.98,"dist":"ibnsina","vono10":0,"name":"Shbein El Kom Branch"},{"carboCur":13,"total":550,"mtd":{"vono20":97,"incDAdv":0,"carbo":118,"incB":1,"total":243,"val":33596.73,"incD":27},"vono20":1,"carboOld":0,"code":"68","id":"ibn_68","date":"19-12-2026","incD":151,"incDAdv":189,"delta":-24,"carbo":13,"incB":196,"val":48768.6,"dist":"ibnsina","vono10":0,"name":"Sohag 2 Branch"},{"carboCur":199,"total":1085,"mtd":{"vono20":0,"incDAdv":1,"carbo":52,"incB":5,"total":78,"val":9033.69,"incD":20},"vono20":0,"carboOld":1,"code":"66","id":"ibn_66","date":"19-12-2026","incD":277,"incDAdv":295,"delta":-58,"carbo":200,"incB":313,"val":101242.36,"dist":"ibnsina","vono10":0,"name":"Sohag Branch"},{"carboCur":95,"total":217,"mtd":{"vono20":0,"incDAdv":0,"carbo":0,"incB":0,"total":1,"val":84.21,"incD":1},"vono20":0,"carboOld":19,"code":"15","id":"ibn_15","date":"19-12-2026","incD":33,"incDAdv":33,"delta":0,"carbo":114,"incB":37,"val":22393.74,"dist":"ibnsina","vono10":0,"name":"Suiz Branch"},{"carboCur":272,"total":1654,"mtd":{"vono20":2,"incDAdv":5,"carbo":1,"incB":1004,"total":1015,"val":92130.61,"incD":3},"vono20":17,"carboOld":3,"code":"50","id":"ibn_50","date":"19-12-2026","incD":342,"incDAdv":216,"delta":-1,"carbo":275,"incB":800,"val":150781.87,"dist":"ibnsina","vono10":4,"name":"Tanta Branch"},{"carboCur":17,"total":30,"mtd":null,"vono20":5,"carboOld":0,"code":"","id":"pos_1","date":"17-12-2026","incD":6,"incDAdv":2,"delta":-14,"carbo":17,"incB":0,"val":3458.43,"dist":"pos","vono10":0,"name":"_دمنهور"},{"carboCur":3,"total":15,"mtd":null,"vono20":2,"carboOld":0,"code":"","id":"pos_2","date":"17-12-2026","incD":0,"incDAdv":3,"delta":0,"carbo":3,"incB":7,"val":1545.67,"dist":"pos","vono10":0,"name":"_مينا البصل"},{"carboCur":9,"total":92,"mtd":null,"vono20":20,"carboOld":0,"code":"","id":"pos_3","date":"17-12-2026","incD":37,"incDAdv":17,"delta":-6,"carbo":9,"incB":9,"val":9411.88,"dist":"pos","vono10":0,"name":"اسوان"},{"carboCur":5,"total":30,"mtd":null,"vono20":4,"carboOld":0,"code":"","id":"pos_4","date":"17-12-2026","incD":8,"incDAdv":3,"delta":-8,"carbo":5,"incB":10,"val":2955.77,"dist":"pos","vono10":0,"name":"اسيوط 2"},{"carboCur":6,"total":31,"mtd":null,"vono20":0,"carboOld":0,"code":"","id":"pos_5","date":"17-12-2026","incD":7,"incDAdv":11,"delta":2,"carbo":6,"incB":7,"val":2953.68,"dist":"pos","vono10":0,"name":"اسيوط 3"},{"carboCur":7,"total":10,"mtd":null,"vono20":3,"carboOld":0,"code":"","id":"pos_6","date":"17-12-2026","incD":0,"incDAdv":0,"delta":0,"carbo":7,"incB":0,"val":1291.02,"dist":"pos","vono10":0,"name":"أكتوبر"},{"carboCur":23,"total":77,"mtd":null,"vono20":31,"carboOld":0,"code":"","id":"pos_7","date":"17-12-2026","incD":22,"incDAdv":1,"delta":14,"carbo":23,"incB":0,"val":9221.54,"dist":"pos","vono10":0,"name":"الأقصر"},{"carboCur":12,"total":112,"mtd":null,"vono20":25,"carboOld":0,"code":"","id":"pos_8","date":"17-12-2026","incD":46,"incDAdv":29,"delta":-7,"carbo":12,"incB":0,"val":11679.16,"dist":"pos","vono10":0,"name":"البلينا"},{"carboCur":38,"total":92,"mtd":null,"vono20":30,"carboOld":0,"code":"","id":"pos_9","date":"17-12-2026","incD":10,"incDAdv":0,"delta":-26,"carbo":38,"incB":14,"val":11008.22,"dist":"pos","vono10":0,"name":"الزقازيق"},{"carboCur":0,"total":14,"mtd":null,"vono20":10,"carboOld":0,"code":"","id":"pos_10","date":"17-12-2026","incD":0,"incDAdv":0,"delta":10,"carbo":0,"incB":4,"val":1834.57,"dist":"pos","vono10":0,"name":"السويس"},{"carboCur":6,"total":34,"mtd":null,"vono20":16,"carboOld":0,"code":"","id":"pos_11","date":"17-12-2026","incD":5,"incDAdv":4,"delta":-9,"carbo":6,"incB":3,"val":4162.89,"dist":"pos","vono10":0,"name":"الفلكي"},{"carboCur":17,"total":76,"mtd":null,"vono20":28,"carboOld":0,"code":"","id":"pos_12","date":"17-12-2026","incD":14,"incDAdv":13,"delta":0,"carbo":17,"incB":4,"val":8972.53,"dist":"pos","vono10":0,"name":"الفيوم"},{"carboCur":8,"total":30,"mtd":null,"vono20":7,"carboOld":0,"code":"","id":"pos_13","date":"17-12-2026","incD":10,"incDAdv":5,"delta":-15,"carbo":8,"incB":0,"val":3290,"dist":"pos","vono10":0,"name":"القبارى 2"},{"carboCur":4,"total":17,"mtd":null,"vono20":0,"carboOld":0,"code":"","id":"pos_14","date":"17-12-2026","incD":6,"incDAdv":0,"delta":-19,"carbo":4,"incB":7,"val":1528.16,"dist":"pos","vono10":0,"name":"القباري"},{"carboCur":6,"total":38,"mtd":null,"vono20":10,"carboOld":0,"code":"","id":"pos_15","date":"17-12-2026","incD":8,"incDAdv":8,"delta":-10,"carbo":6,"incB":6,"val":4147.16,"dist":"pos","vono10":0,"name":"الكوامل"},{"carboCur":18,"total":23,"mtd":null,"vono20":5,"carboOld":0,"code":"","id":"pos_16","date":"17-12-2026","incD":0,"incDAdv":0,"delta":0,"carbo":18,"incB":0,"val":2912.24,"dist":"pos","vono10":0,"name":"الماظة"},{"carboCur":7,"total":34,"mtd":null,"vono20":7,"carboOld":0,"code":"","id":"pos_17","date":"17-12-2026","incD":5,"incDAdv":15,"delta":-5,"carbo":7,"incB":0,"val":3789.7,"dist":"pos","vono10":0,"name":"المحلة"},{"carboCur":7,"total":17,"mtd":null,"vono20":10,"carboOld":0,"code":"","id":"pos_18","date":"17-12-2026","incD":0,"incDAdv":0,"delta":-26,"carbo":7,"incB":0,"val":2342.03,"dist":"pos","vono10":0,"name":"المطرية"},{"carboCur":26,"total":97,"mtd":null,"vono20":9,"carboOld":0,"code":"","id":"pos_19","date":"17-12-2026","incD":0,"incDAdv":57,"delta":-50,"carbo":26,"incB":5,"val":10630.7,"dist":"pos","vono10":0,"name":"المنصورة"},{"carboCur":4,"total":71,"mtd":null,"vono20":30,"carboOld":0,"code":"","id":"pos_20","date":"17-12-2026","incD":9,"incDAdv":6,"delta":-21,"carbo":4,"incB":22,"val":8118.45,"dist":"pos","vono10":0,"name":"المنيا"},{"carboCur":10,"total":37,"mtd":null,"vono20":9,"carboOld":0,"code":"","id":"pos_21","date":"17-12-2026","incD":6,"incDAdv":5,"delta":0,"carbo":10,"incB":7,"val":4103.54,"dist":"pos","vono10":0,"name":"الناصرية"},{"carboCur":0,"total":4,"mtd":null,"vono20":2,"carboOld":0,"code":"","id":"pos_22","date":"17-12-2026","incD":0,"incDAdv":0,"delta":0,"carbo":0,"incB":2,"val":466.85,"dist":"pos","vono10":0,"name":"إمبابة"},{"carboCur":6,"total":24,"mtd":null,"vono20":8,"carboOld":0,"code":"","id":"pos_23","date":"17-12-2026","incD":1,"incDAdv":9,"delta":0,"carbo":6,"incB":0,"val":2905.57,"dist":"pos","vono10":0,"name":"بركة السبع"},{"carboCur":0,"total":30,"mtd":null,"vono20":0,"carboOld":0,"code":"","id":"pos_24","date":"17-12-2026","incD":1,"incDAdv":4,"delta":-58,"carbo":0,"incB":25,"val":2562.42,"dist":"pos","vono10":0,"name":"بنها"},{"carboCur":18,"total":87,"mtd":null,"vono20":46,"carboOld":0,"code":"","id":"pos_25","date":"17-12-2026","incD":0,"incDAdv":19,"delta":-11,"carbo":18,"incB":4,"val":11314.87,"dist":"pos","vono10":0,"name":"بني سويف"},{"carboCur":0,"total":32,"mtd":null,"vono20":32,"carboOld":0,"code":"","id":"pos_26","date":"17-12-2026","incD":0,"incDAdv":0,"delta":-35,"carbo":0,"incB":0,"val":4804.61,"dist":"pos","vono10":0,"name":"جملة – البلينا"},{"carboCur":4,"total":16,"mtd":null,"vono20":11,"carboOld":0,"code":"","id":"pos_27","date":"17-12-2026","incD":0,"incDAdv":0,"delta":3,"carbo":4,"incB":1,"val":2215.2,"dist":"pos","vono10":0,"name":"حلوان"},{"carboCur":8,"total":20,"mtd":null,"vono20":8,"carboOld":0,"code":"","id":"pos_28","date":"17-12-2026","incD":4,"incDAdv":0,"delta":-14,"carbo":8,"incB":0,"val":2471.72,"dist":"pos","vono10":0,"name":"خاتم المرسلين"},{"carboCur":5,"total":34,"mtd":null,"vono20":8,"carboOld":0,"code":"","id":"pos_29","date":"17-12-2026","incD":4,"incDAdv":9,"delta":-2,"carbo":5,"incB":8,"val":3684.18,"dist":"pos","vono10":0,"name":"دسوق"},{"carboCur":15,"total":32,"mtd":null,"vono20":5,"carboOld":0,"code":"","id":"pos_30","date":"17-12-2026","incD":2,"incDAdv":10,"delta":0,"carbo":15,"incB":0,"val":3714.09,"dist":"pos","vono10":0,"name":"دكرنس"},{"carboCur":15,"total":50,"mtd":null,"vono20":19,"carboOld":0,"code":"","id":"pos_31","date":"17-12-2026","incD":5,"incDAdv":10,"delta":12,"carbo":15,"incB":1,"val":6131.81,"dist":"pos","vono10":0,"name":"دمنهور"},{"carboCur":15,"total":50,"mtd":null,"vono20":12,"carboOld":0,"code":"","id":"pos_32","date":"17-12-2026","incD":4,"incDAdv":5,"delta":-10,"carbo":15,"incB":14,"val":5582.43,"dist":"pos","vono10":0,"name":"دمياط"},{"carboCur":7,"total":14,"mtd":null,"vono20":0,"carboOld":0,"code":"","id":"pos_33","date":"17-12-2026","incD":5,"incDAdv":0,"delta":0,"carbo":7,"incB":2,"val":1394.52,"dist":"pos","vono10":0,"name":"روض الفرج"},{"carboCur":25,"total":46,"mtd":null,"vono20":0,"carboOld":0,"code":"","id":"pos_34","date":"17-12-2026","incD":5,"incDAdv":11,"delta":0,"carbo":25,"incB":5,"val":4913.76,"dist":"pos","vono10":0,"name":"سوهاج"},{"carboCur":24,"total":73,"mtd":null,"vono20":20,"carboOld":0,"code":"","id":"pos_35","date":"17-12-2026","incD":19,"incDAdv":10,"delta":17,"carbo":24,"incB":0,"val":8364.06,"dist":"pos","vono10":0,"name":"شبين الكوم"},{"carboCur":9,"total":536,"mtd":null,"vono20":306,"carboOld":0,"code":"","id":"pos_36","date":"17-12-2026","incD":60,"incDAdv":10,"delta":-102,"carbo":9,"incB":151,"val":65256.2,"dist":"pos","vono10":0,"name":"طنطا"},{"carboCur":1,"total":11,"mtd":null,"vono20":0,"carboOld":0,"code":"","id":"pos_37","date":"17-12-2026","incD":0,"incDAdv":0,"delta":-1,"carbo":1,"incB":10,"val":952.92,"dist":"pos","vono10":0,"name":"عين شمس"},{"carboCur":1,"total":7,"mtd":null,"vono20":4,"carboOld":0,"code":"","id":"pos_38","date":"17-12-2026","incD":0,"incDAdv":2,"delta":0,"carbo":1,"incB":0,"val":922.09,"dist":"pos","vono10":0,"name":"عين شمس 2"},{"carboCur":7,"total":364,"mtd":null,"vono20":187,"carboOld":0,"code":"","id":"pos_39","date":"17-12-2026","incD":116,"incDAdv":30,"delta":-42,"carbo":7,"incB":24,"val":42924.74,"dist":"pos","vono10":0,"name":"قنا"},{"carboCur":6,"total":24,"mtd":null,"vono20":10,"carboOld":0,"code":"","id":"pos_40","date":"17-12-2026","incD":3,"incDAdv":0,"delta":-2,"carbo":6,"incB":5,"val":2870.78,"dist":"pos","vono10":0,"name":"ك.ع أكتوبر 5"},{"carboCur":15,"total":46,"mtd":null,"vono20":1,"carboOld":0,"code":"","id":"pos_41","date":"17-12-2026","incD":9,"incDAdv":10,"delta":0,"carbo":15,"incB":11,"val":4571.95,"dist":"pos","vono10":0,"name":"كفر الزيات"},{"carboCur":0,"total":44,"mtd":null,"vono20":25,"carboOld":0,"code":"","id":"pos_42","date":"17-12-2026","incD":8,"incDAdv":11,"delta":-4,"carbo":0,"incB":0,"val":5481.26,"dist":"pos","vono10":0,"name":"مسطرد"},{"carboCur":20,"total":26,"mtd":null,"vono20":1,"carboOld":0,"code":"","id":"pos_43","date":"17-12-2026","incD":0,"incDAdv":2,"delta":-25,"carbo":20,"incB":3,"val":3003.11,"dist":"pos","vono10":0,"name":"مصر الجديدة"},{"carboCur":18,"total":167,"mtd":null,"vono20":0,"carboOld":0,"code":"","id":"pos_44","date":"17-12-2026","incD":8,"incDAdv":132,"delta":8,"carbo":18,"incB":9,"val":16825.34,"dist":"pos","vono10":0,"name":"ملوى"},{"carboCur":4,"total":32,"mtd":null,"vono20":5,"carboOld":0,"code":"","id":"pos_45","date":"17-12-2026","incD":10,"incDAdv":8,"delta":-5,"carbo":4,"incB":5,"val":3227.94,"dist":"pos","vono10":0,"name":"ميامي"},{"carboCur":9,"total":23,"mtd":null,"vono20":4,"carboOld":0,"code":"","id":"pos_46","date":"17-12-2026","incD":4,"incDAdv":6,"delta":-1,"carbo":9,"incB":0,"val":2595.52,"dist":"pos","vono10":0,"name":"مينا البصل"},{"carboCur":3,"total":6,"mtd":null,"vono20":3,"carboOld":0,"code":"","id":"pos_47","date":"17-12-2026","incD":0,"incDAdv":0,"delta":-1,"carbo":3,"incB":0,"val":810.68,"dist":"pos","vono10":0,"name":"نصر الدين"}];
 
-    let state = { dist: "all", prod: "all", selected: new Set(), sort: "qty", pickerOpen: false, view: "cards" };
+    let state = { dist: "all", prod: "all", selected: new Set(), sort: "qty", pickerOpen: false, view: "cards", tab: "dash", chartMode: "branches" };
     const CORE_SKUS = ["carbo", "vono20", "incB", "incD", "incDAdv"];
+    const SKU_SHORT = { carbo: "Carbo", vono20: "Vono 20", incB: "Incan-B", incD: "Incan-D", incDAdv: "Advance" };
     const getQty = (b, p) => p === "all" ? b.total : (b[p] || 0);
     const getVal = (b, p) => p === "all" ? b.val : p === "carbo" ? (b.carboCur * PRICES.carboCur + b.carboOld * PRICES.carboOld) : ((b[p] || 0) * (PRICES[p] || 0));
     const getMissingCount = (b) => CORE_SKUS.reduce((n, k) => n + ((b[k] || 0) === 0 ? 1 : 0), 0);
+    const hasMissingForState = (b) => state.prod === "all" ? getMissingCount(b) > 0 : getQty(b, state.prod) === 0;
     const getDistBranches = () => state.dist === "all" ? BRANCHES : BRANCHES.filter((b) => b.dist === state.dist);
 
     function getFilteredResults() {
@@ -477,6 +621,7 @@
       let list = getDistBranches();
       if (state.selected.size > 0) list = list.filter((b) => state.selected.has(b.id));
       else if (q) list = list.filter((b) => b.name.toLowerCase().includes(q) || b.code.toLowerCase().includes(q));
+      if (state.tab === "shortages") list = list.filter((b) => hasMissingForState(b));
       list.sort((a, b) => state.sort === "name" ? a.name.localeCompare(b.name, "ar") : (getQty(b, state.prod) - getQty(a, state.prod) || a.name.localeCompare(b.name, "ar")));
       return list;
     }
@@ -488,6 +633,14 @@
       const posDate = (posList.find((b) => b.date) || {}).date || "-";
       document.getElementById("hero-ibn").textContent = `ابن سينا: ${ibnDate} (${ibnList.length} فرع)`;
       document.getElementById("hero-pos").textContent = `فارما POS: ${posDate} (${posList.length} فرع)`;
+
+      document.getElementById("tab-dash").className = "nav-item" + (state.tab === "dash" ? " on" : "");
+      document.getElementById("tab-branches").className = "nav-item" + (state.tab === "branches" ? " on" : "");
+      document.getElementById("tab-shortages").className = "nav-item" + (state.tab === "shortages" ? " on" : "");
+      document.getElementById("chart-section").classList.toggle("section-hidden", state.tab === "branches");
+
+      document.getElementById("cm-branches").className = "seg-btn" + (state.chartMode === "branches" ? " on" : "");
+      document.getElementById("cm-skus").className = "seg-btn" + (state.chartMode === "skus" ? " on" : "");
 
       document.getElementById("dist-pills").innerHTML = [
         { k: "all", l: `الكل (${BRANCHES.length})` },
@@ -505,7 +658,7 @@
       document.getElementById("view-table").className = "seg-btn" + (state.view === "table" ? " on" : "");
 
       const q = (document.getElementById("branch-search").value || "").trim();
-      const hasAnyFilter = state.dist !== "all" || state.prod !== "all" || state.selected.size > 0 || q.length > 0;
+      const hasAnyFilter = state.dist !== "all" || state.prod !== "all" || state.selected.size > 0 || q.length > 0 || state.tab === "shortages";
       document.getElementById("btn-reset").classList.toggle("hidden", !hasAnyFilter);
       document.getElementById("search-clear").classList.toggle("show", q.length > 0);
     }
@@ -528,20 +681,79 @@
       }).join("") || `<div style="grid-column:1/-1;text-align:center;padding:16px;color:var(--muted);font-size:13px;">لا يوجد فرع بهذا الاسم</div>`;
     }
 
+    function renderChart(list) {
+      const prodObj = PRODUCTS.find((p) => p.key === state.prod);
+      let items = [];
+      if (state.chartMode === "skus") {
+        document.getElementById("chart-title").textContent = "توزيع الاستوك — حسب الأصناف (5)";
+        document.getElementById("chart-sub").textContent = "اضغط على أي صنف للفلترة به مباشرة";
+        items = CORE_SKUS.map((k) => ({
+          key: k, label: SKU_SHORT[k], val: list.reduce((s, b) => s + (b[k] || 0), 0),
+          active: state.prod === k, onClick: `setProd(state.prod === '${k}' ? 'all' : '${k}')`
+        }));
+      } else {
+        document.getElementById("chart-title").textContent = `توزيع الاستوك — أعلى الفروع (${prodObj.label})`;
+        document.getElementById("chart-sub").textContent = "العمود الأسود يبرز الأعلى استوكاً — اضغط على أي فرع لتحديده";
+        const top = [...list].sort((a, b) => getQty(b, state.prod) - getQty(a, state.prod)).slice(0, 14);
+        items = top.map((b) => ({
+          key: b.id, label: b.name.replace(/ Branch$/i, "").replace(/ Warehouse$/i, ""),
+          full: b.name, val: getQty(b, state.prod),
+          active: state.selected.has(b.id), onClick: `toggleBranch('${b.id}')`
+        }));
+      }
+      const maxVal = Math.max(1, ...items.map((x) => x.val));
+      const peakVal = Math.max(...items.map((x) => x.val), 0);
+      const anyActive = items.some((x) => x.active);
+      const steps = [maxVal, Math.round(maxVal * 0.75), Math.round(maxVal * 0.5), Math.round(maxVal * 0.25), 0];
+      document.getElementById("chart-yaxis").innerHTML = steps.map((n) => `<span>${n.toLocaleString("en-US")}</span>`).join("");
+
+      document.getElementById("chart-bars").innerHTML = items.length ? items.map((x) => {
+        const pct = maxVal > 0 ? Math.round((x.val / maxVal) * 100) : 0;
+        const isZero = x.val === 0;
+        const isPeak = anyActive ? x.active : (!isZero && x.val === peakVal);
+        const h = isZero ? 14 : Math.max(18, pct);
+        const shortCls = !isZero && h < 26 ? " short" : "";
+        return `<div class="bar-col ${isPeak ? 'is-peak' : ''}" onclick="${x.onClick}" title="${x.full || x.label}: ${x.val.toLocaleString('en-US')}">
+          <div class="bar-track">
+            <div class="bar-cap ${isPeak ? 'peak' : ''} ${isZero ? 'zero-cap' : ''}${shortCls}" style="height:${h}%;">
+              <span class="bar-val">${x.val.toLocaleString("en-US")}</span>
+            </div>
+          </div>
+          <span class="bar-lbl" dir="auto">${x.label}</span>
+        </div>`;
+      }).join("") : `<div style="width:100%;text-align:center;color:var(--muted);padding:40px 0;">لا توجد بيانات للعرض</div>`;
+    }
+
     function renderResults() {
       const list = getFilteredResults();
       const prodObj = PRODUCTS.find((p) => p.key === state.prod);
-      let totQty = 0, totVal = 0;
-      list.forEach((b) => { totQty += getQty(b, state.prod); totVal += getVal(b, state.prod); });
+      let totQty = 0, totVal = 0, mtdQtyTot = 0, mtdValTot = 0, missBranches = 0;
+      list.forEach((b) => {
+        totQty += getQty(b, state.prod);
+        totVal += getVal(b, state.prod);
+        if (hasMissingForState(b)) missBranches++;
+        if (b.dist === "ibnsina" && b.mtd) {
+          mtdQtyTot += state.prod === "all" ? b.mtd.total : (b.mtd[state.prod] || 0);
+          mtdValTot += b.mtd.val || 0;
+        }
+      });
 
+      const allDistMiss = getDistBranches().filter((b) => hasMissingForState(b)).length;
+      document.getElementById("nav-miss-cnt").textContent = allDistMiss;
+      document.getElementById("kpi-val").textContent = Math.round(totVal).toLocaleString("en-US");
       document.getElementById("kpi-qty").textContent = totQty.toLocaleString("en-US");
-      document.getElementById("kpi-qty-sub").textContent = `علبة (${prodObj.label})`;
-      document.getElementById("kpi-val").textContent = Math.round(totVal).toLocaleString("en-US") + " EGP";
-      document.getElementById("results-label").textContent = `النتائج (${list.length} فرع) — ${prodObj.label}`;
+      document.getElementById("kpi-qty-pill").textContent = `${list.length} فرع`;
+      document.getElementById("kpi-qty-sub").textContent = `علبة — ${prodObj.label}`;
+      document.getElementById("kpi-mtd").textContent = mtdQtyTot.toLocaleString("en-US");
+      document.getElementById("kpi-mtd-pill").textContent = mtdValTot >= 1000 ? `${Math.round(mtdValTot / 1000).toLocaleString("en-US")}K EGP` : `${Math.round(mtdValTot)} EGP`;
+      document.getElementById("kpi-miss").textContent = missBranches.toLocaleString("en-US");
+      document.getElementById("results-label").textContent = `${state.tab === "shortages" ? "فروع بها نواقص" : "الفروع"} (${list.length}) — ${prodObj.label}`;
+
+      renderChart(list);
 
       const container = document.getElementById("results");
       if (!list.length) {
-        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:14.5px;padding:32px;">لا توجد فروع مطابقة للفلتر الحالي.</div>`;
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:15px;padding:34px;">لا توجد فروع مطابقة للفلتر الحالي.</div>`;
         return;
       }
 
@@ -551,18 +763,18 @@
           <th>الفرع</th><th>الموزّع</th>
           ${showAll ? '<th class="num">Carbo</th><th class="num">Vono 20</th><th class="num">Incan-B</th><th class="num">Incan-D</th><th class="num">Advance</th>' : ''}
           <th class="num">${showAll ? 'الإجمالي' : prodObj.label}</th>
-          <th class="num">القيمة (EGP)</th>
+          <th class="num">القيمة</th>
         </tr></thead><tbody>${list.map((b) => {
           const q = getQty(b, state.prod), v = getVal(b, state.prod), isIbn = b.dist === "ibnsina";
           const hasMiss = showAll ? getMissingCount(b) > 0 : q === 0;
-          const qCol = q === 0 ? "var(--err)" : q <= 10 ? "var(--warn)" : "var(--ok)";
+          const qCol = q === 0 ? "var(--err)" : q <= 10 ? "var(--warn)" : "var(--mint)";
           const tdN = (n) => `<td class="num">${n === 0 ? '<span class="t-zero">0</span>' : n}</td>`;
           return `<tr class="${hasMiss ? 'tr-missing' : ''}">
             <td><span dir="auto">${b.name}</span></td>
             <td><span class="badge ${isIbn ? 'b-ibn' : 'b-pos'}">${isIbn ? 'ابن سينا' : 'فارما POS'}</span></td>
             ${showAll ? tdN(b.carbo) + tdN(b.vono20) + tdN(b.incB) + tdN(b.incD) + tdN(b.incDAdv) : ''}
             <td class="num t-qty" style="color:${qCol};">${q.toLocaleString("en-US")}</td>
-            <td class="num">${Math.round(v).toLocaleString("en-US")}</td>
+            <td class="num"><span class="badge b-val">${Math.round(v).toLocaleString("en-US")} EGP</span></td>
           </tr>`;
         }).join("")}</tbody></table></div>`;
         return;
@@ -573,7 +785,6 @@
         const missCount = state.prod === "all" ? getMissingCount(b) : (q === 0 ? 1 : 0);
         const hasMiss = missCount > 0;
         const qClass = q === 0 ? "zero" : q <= 10 ? "low" : "";
-        const qCol = q === 0 ? "var(--err)" : q <= 10 ? "var(--warn)" : "var(--ok)";
         const mtdQty = isIbn && b.mtd ? (state.prod === "all" ? b.mtd.total : (b.mtd[state.prod] || 0)) : null;
         const deltaBadge = state.prod === "all" && b.delta ? `<span class="badge ${b.delta > 0 ? 'b-up' : 'b-dn'}">${b.delta > 0 ? '▲ +' + b.delta : '▼ ' + b.delta}</span>` : "";
         const missBadge = hasMiss ? `<span class="badge b-dn">${state.prod === "all" ? `⚠️ نواقص: ${missCount}` : "⚠️ الصنف غير متاح"}</span>` : "";
@@ -590,25 +801,28 @@
             <span class="card-name" dir="auto">${b.name}</span>
             <span class="badge ${isIbn ? 'b-ibn' : 'b-pos'}">${isIbn ? 'ابن سينا' : 'فارما POS'}</span>
             ${missBadge}
+            <span class="badge b-val">${Math.round(v).toLocaleString("en-US")} EGP</span>
             ${mtdQty !== null ? `<span class="badge b-mtd">بيع الشهر: ${mtdQty}</span>` : ''}
             ${deltaBadge}
           </div>
           <div class="meta">
-            <span>القيمة: ${Math.round(v).toLocaleString("en-US")} EGP · التحديث: ${b.date}</span>
+            <span>التحديث: ${b.date}</span>
             <button type="button" class="mini-copy" onclick="copySingleBranch('${b.id}', this)">📋 نسخ الفرع</button>
           </div>
           ${state.prod !== "all" ? grid : ""}
-        </div><div class="qty-box ${qClass}"><div class="qty-num" style="color:${qCol};">${q.toLocaleString("en-US")}</div><div class="qty-unit" style="color:${qCol};">علبة</div></div></div>${state.prod === "all" ? grid : ""}</div>`;
+        </div><div class="qty-box ${qClass}"><div class="qty-num">${q.toLocaleString("en-US")}</div><div class="qty-unit">علبة</div></div></div>${state.prod === "all" ? grid : ""}</div>`;
       }).join("");
     }
 
     function onSearchInput() { renderControls(); renderPicker(); renderResults(); }
     function clearSearch() { document.getElementById("branch-search").value = ""; onSearchInput(); }
+    function setTab(t) { state.tab = t; renderControls(); renderResults(); }
+    function setChartMode(m) { state.chartMode = m; renderControls(); renderResults(); }
     function setDist(d) { state.dist = d; renderControls(); renderPicker(); renderResults(); }
     function setProd(p) { state.prod = p; renderControls(); renderPicker(); renderResults(); }
     function setView(v) { state.view = v; renderControls(); renderResults(); }
     function toggleBranch(id) { if (state.selected.has(id)) state.selected.delete(id); else state.selected.add(id); renderControls(); renderPicker(); renderResults(); }
-    function resetAll() { state.dist = "all"; state.prod = "all"; state.selected.clear(); document.getElementById("branch-search").value = ""; renderControls(); renderPicker(); renderResults(); }
+    function resetAll() { state.dist = "all"; state.prod = "all"; state.tab = "dash"; state.selected.clear(); document.getElementById("branch-search").value = ""; renderControls(); renderPicker(); renderResults(); }
     function setSort(s) { state.sort = s; renderControls(); renderResults(); }
     function togglePicker() { state.pickerOpen = !state.pickerOpen; renderPicker(); }
     function toggleTheme() { const r = document.documentElement; const d = r.getAttribute("data-theme") === "dark"; r.setAttribute("data-theme", d ? "light" : "dark"); document.getElementById("tbtn").textContent = d ? "🌙" : "☀️"; }
