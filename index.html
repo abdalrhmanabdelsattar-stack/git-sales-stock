@@ -74,7 +74,7 @@
     }
     button, input, select, table { font-family: inherit; font-weight: 700; }
 
-    .wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 
     /* 1. Clean Minimal Top Bar */
     .topbar {
@@ -115,26 +115,38 @@
     .tbtn.icon { width: 38px; padding: 0; justify-content: center; font-size: 15px; }
     .tbtn:disabled { opacity: 0.6; cursor: wait; transform: none; }
 
-    /* 2. Compact 4-KPI Strip (Scannable in 1 Second) */
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    /* 2. Compact 5-KPI Strip (Scannable in 1 Second) */
+    .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
     .kpi {
       background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(14px);
-      border-radius: 20px; padding: 13px 15px; box-shadow: var(--shadow-sm);
-      display: flex; flex-direction: column; gap: 4px;
+      border-radius: 20px; padding: 12px 13px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 5px; min-width: 0;
     }
-    .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .kpi-lbl { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+    .kpi.kpi-total {
+      background: linear-gradient(135deg, rgba(12, 105, 129, 0.11) 0%, rgba(255, 255, 255, 0.94) 100%);
+      border-color: var(--brand-bd);
+    }
+    [data-theme="dark"] .kpi.kpi-total {
+      background: linear-gradient(135deg, rgba(34, 166, 196, 0.22) 0%, rgba(19, 40, 50, 0.96) 100%);
+      border-color: var(--brand-bd);
+    }
+    .kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+    .kpi-lbl { font-size: 11.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+    .kpi.kpi-total .kpi-lbl { color: var(--brand-deep); font-weight: 900; }
     .kpi-tag {
-      font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
-      background: var(--brand-soft); color: var(--brand);
+      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: var(--brand-soft); color: var(--brand); white-space: nowrap; flex-shrink: 0;
     }
     .kpi-tag.alt { background: rgba(69, 120, 137, 0.15); color: var(--brand-2); }
+    .kpi-tag.solid { background: var(--brand); color: #fff; }
     .kpi-val {
-      font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums;
-      line-height: 1.15; color: var(--ink); display: flex; align-items: baseline; gap: 5px;
+      font-size: 21px; font-weight: 900; font-variant-numeric: tabular-nums;
+      line-height: 1.15; color: var(--ink); display: flex; align-items: baseline; gap: 4px;
+      white-space: nowrap;
     }
-    .kpi-val small { font-size: 13px; font-weight: 800; color: var(--brand); }
-    .kpi-sub { font-size: 11.5px; color: var(--muted); }
+    .kpi.kpi-total .kpi-val { color: var(--brand-deep); }
+    .kpi-val small { font-size: 12.5px; font-weight: 800; color: var(--brand); }
+    .kpi-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* 3. Main Guided 2-Step Selector Box (THE STAR OF THE SCREEN) */
     .selector-card {
@@ -371,8 +383,9 @@
     .flinks a { color: var(--brand); text-decoration: none; font-weight: 800; }
     .flinks a:hover { text-decoration: underline; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1040px) {
       .kpis { grid-template-columns: repeat(2, 1fr); }
+      .kpi.kpi-total { grid-column: 1 / -1; }
       .selector-card { grid-template-columns: 1fr; gap: 14px; }
       .sku-row { grid-template-columns: repeat(3, 1fr); }
       .spot-summary-bar { grid-template-columns: 1fr; }
@@ -407,7 +420,7 @@
       </div>
     </header>
 
-    <!-- 4-Card Instant Overview Strip -->
+    <!-- 5-Card Instant Overview Strip -->
     <section class="kpis">
       <div class="kpi">
         <div class="kpi-head">
@@ -438,6 +451,13 @@
           <span class="kpi-tag alt" id="kpi-pos-mtd-tag">-</span>
         </div>
         <div class="kpi-val"><span id="kpi-pos-mtd">-</span><small>EGP</small></div>
+      </div>
+      <div class="kpi kpi-total">
+        <div class="kpi-head">
+          <span class="kpi-lbl">إجمالي البيع</span>
+          <span class="kpi-tag solid" id="kpi-tot-mtd-tag">-</span>
+        </div>
+        <div class="kpi-val"><span id="kpi-tot-mtd">-</span><small>EGP</small></div>
       </div>
     </section>
 
@@ -528,6 +548,10 @@
       const posQty = posList.reduce((s, b) => s + b.total, 0);
       const ibnMtdQty = ibnList.reduce((s, b) => s + (b.mtd ? b.mtd.total : 0), 0);
       const ibnMtdVal = ibnList.reduce((s, b) => s + (b.mtd ? b.mtd.val : 0), 0);
+      const posMtdQty = (POS_SUMMARY_MTD && POS_SUMMARY_MTD.all ? POS_SUMMARY_MTD.all.qty : 0) || 0;
+      const posMtdVal = (POS_SUMMARY_MTD && POS_SUMMARY_MTD.all ? POS_SUMMARY_MTD.all.val : 0) || 0;
+      const totMtdQty = ibnMtdQty + posMtdQty;
+      const totMtdVal = ibnMtdVal + posMtdVal;
 
       document.getElementById("kpi-qty").textContent = fmtNum(totQty);
       document.getElementById("kpi-qty-tag").textContent = `${BRANCHES.length} فرع`;
@@ -535,8 +559,10 @@
       document.getElementById("kpi-val").textContent = fmtNum(totVal);
       document.getElementById("kpi-ibn-mtd").textContent = fmtNum(ibnMtdVal);
       document.getElementById("kpi-ibn-mtd-tag").textContent = `${fmtNum(ibnMtdQty)} علبة`;
-      document.getElementById("kpi-pos-mtd").textContent = fmtNum(POS_SUMMARY_MTD.all.val);
-      document.getElementById("kpi-pos-mtd-tag").textContent = `${fmtNum(POS_SUMMARY_MTD.all.qty)} علبة`;
+      document.getElementById("kpi-pos-mtd").textContent = fmtNum(posMtdVal);
+      document.getElementById("kpi-pos-mtd-tag").textContent = `${fmtNum(posMtdQty)} علبة`;
+      document.getElementById("kpi-tot-mtd").textContent = fmtNum(totMtdVal);
+      document.getElementById("kpi-tot-mtd-tag").textContent = `${fmtNum(totMtdQty)} علبة`;
     }
 
     function renderDistributors() {
